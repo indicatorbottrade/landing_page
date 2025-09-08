@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Leon Trades — Thuê EA MT5 & Indicator TradingView</title>
+  <link: rel="icon" href="image/logo.PNG" />
+  <meta name="description" content="Thuê EA MT5 & Indicator TradingView - Auto Trade 24/7, Copytrade tài khoản master, code EA/Indicator theo chiến lược riêng của bạn." />
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script> 
+
+  <!-- Vue 3 CDN -->
+  <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+
+  <style>
+    /* Neon button glow */
+    .neon {
+      box-shadow: 0 6px 18px rgba(255, 121, 26, 0.18);
+    }
+    .neon:hover {
+      filter: saturate(1.1);
+      box-shadow: 0 8px 26px rgba(255, 121, 26, 0.3), 0 0 30px rgba(255, 121, 26, 0.18);
+      transform: translateY(-2px);
+    }
+
+    /* soft glass card */
+    .glass {
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      backdrop-filter: blur(6px);
+    }
+
+    /* small responsive tweaks for hero image blur */
+    .hero-bg {
+      background-position: center;
+      background-size: cover;
+      filter: blur(4px) brightness(0.5) saturate(0.9);
+      transform: scale(1.03);
+    }
+  </style>
+</head>
+<body class="bg-[#050617] text-slate-200 antialiased">
+
+  <div id="app">
+    <!-- NAV -->
+    <header class="max-w-6xl mx-auto px-6 py-5 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center font-extrabold text-slate-900">LC</div>
+        <div>
+          <div class="font-extrabold text-white text-lg">Leon-CG-v2</div>
+          <div class="text-xs text-slate-400">EA MT5 & Indicator TradingView</div>
+        </div>
+      </div>
+
+      <nav class="flex items-center gap-4 text-sm">
+        <a href="#services" class="text-slate-300 hover:text-white">Dịch vụ</a>
+        <a href="#features" class="text-slate-300 hover:text-white">Tính năng</a>
+        <a href="#products" class="text-slate-300 hover:text-white">Sản phẩm</a>
+        <a href="#form" class="bg-orange-500 neon px-4 py-2 rounded-md font-semibold shadow-md">Đăng ký ngay</a>
+      </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="relative overflow-hidden">
+      <!-- background chart image (mờ) -->
+      <div class="absolute inset-0">
+        <div class="absolute inset-0 hero-bg" style="background-image: url('https://images.unsplash.com/photo-1526378725708-5f6f6b7f3f5f?q=80&w=2000&auto=format&fit=crop&s=placeholder'); opacity: 0.45;"></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-[#0b1020]/70 via-[#07102a]/40 to-[#03040a]/80"></div>
+      </div>
+
+      <div class="relative max-w-6xl mx-auto px-6 py-20">
+        <div class="grid md:grid-cols-2 gap-10 items-center">
+          <div>
+            <div class="text-3xl md:text-4xl lg:text-5xl font-extrabold leading-tight">
+              👉 <span class="text-white">Thuê EA MT5 & Indicator TradingView</span>
+              <br />
+              <span class="text-orange-400">Auto Trade 24/7</span>, không bỏ sót cơ hội
+            </div>
+            <p class="mt-5 text-slate-300 max-w-xl">
+              Copytrade tài khoản master, thuê hoặc code EA/Indicator theo chiến lược riêng của bạn.
+            </p>
+
+            <div class="mt-6 flex gap-4">
+              <a href="#form" class="bg-orange-500 neon px-6 py-3 rounded-md font-semibold text-black">Đăng ký ngay</a>
+              <button @click="openProof = true" class="px-5 py-3 border border-slate-700 rounded-md text-slate-300 hover:text-white">Xem backtest</button>
+            </div>
+
+            <!-- quick badges -->
+            <div class="mt-6 flex flex-wrap gap-3 text-sm">
+              <div class="px-3 py-1 rounded-full bg-[#082031] text-slate-300">Demo 7 ngày</div>
+              <div class="px-3 py-1 rounded-full bg-[#082031] text-slate-300">Hỗ trợ Zalo/Telegram</div>
+              <div class="px-3 py-1 rounded-full bg-[#082031] text-slate-300">VPS ready</div>
+            </div>
+          </div>
+
+          <div class="relative">
+            <div class="glass p-4 rounded-2xl border border-gray-800 shadow-2xl">
+              <!-- chart preview placeholder -->
+              <img src="https://images.unsplash.com/photo-1559526324-593bc073d938?q=80&w=1400&auto=format&fit=crop&s=placeholder"
+                   alt="chart preview"
+                   class="w-full h-64 object-cover rounded-xl" />
+              <div class="mt-4 flex items-start justify-between">
+                <div>
+                  <div class="text-sm text-slate-300 font-semibold">Leon_CG_V2</div>
+                  <div class="text-xs text-slate-400">EA chuyên cặp chính • Demo forward-test 2025</div>
+                </div>
+                <div class="text-right">
+                  <div class="text-xs text-green-400 font-bold">Win rate: 68%</div>
+                  <div class="text-xs text-slate-400">Profit factor 1.45</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- mini product strip under card -->
+            <div class="mt-4 flex gap-3">
+              <div class="flex-1 bg-[#071126] p-3 rounded-lg border border-gray-800 text-xs">
+                <div class="font-semibold">CopyTrade</div>
+                <div class="text-slate-400">Multi-account • Low latency</div>
+              </div>
+              <div class="flex-1 bg-[#071126] p-3 rounded-lg border border-gray-800 text-xs">
+                <div class="font-semibold">Indicator TV</div>
+                <div class="text-slate-400">Alert realtime (app/email/Telegram)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES (5 card) -->
+    <section id="services" class="max-w-6xl mx-auto px-6 py-14">
+      <h2 class="text-3xl font-bold mb-6">Dịch vụ chính</h2>
+
+      <div class="grid gap-6 md:grid-cols-5">
+        <!-- card 1 -->
+        <div class="p-4 rounded-lg glass border border-gray-800">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-md bg-green-500 flex items-center justify-center text-black font-bold">🟩</div>
+            <div>
+              <div class="font-semibold">Thuê EA MT5</div>
+              <div class="text-xs text-slate-400">Bot chạy sẵn, tối ưu scalping/swing, lợi nhuận bền</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- card 2 -->
+        <div class="p-4 rounded-lg glass border border-gray-800">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-md bg-blue-500 flex items-center justify-center text-black font-bold">🟦</div>
+            <div>
+              <div class="font-semibold">CopyTrade EA</div>
+              <div class="text-xs text-slate-400">Tự động sao chép lệnh từ master, không cần canh chart</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- card 3 -->
+        <div class="p-4 rounded-lg glass border border-gray-800">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-md bg-purple-600 flex items-center justify-center text-black font-bold">🟪</div>
+            <div>
+              <div class="font-semibold">Code EA Custom (MT5)</div>
+              <div class="text-xs text-slate-400">Viết theo chiến lược, quản lý vốn chặt chẽ, báo cáo/log</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- card 4 -->
+        <div class="p-4 rounded-lg glass border border-gray-800">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-md bg-yellow-400 flex items-center justify-center text-black font-bold">🟨</div>
+            <div>
+              <div class="font-semibold">Thuê Indicator TradingView</div>
+              <div class="text-xs text-slate-400">Indicator có sẵn: cảnh báo setup & hỗ trợ phân tích</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- card 5 -->
+        <div class="p-4 rounded-lg glass border border-gray-800">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-md bg-red-500 flex items-center justify-center text-black font-bold">🟥</div>
+            <div>
+              <div class="font-semibold">Code Indicator TradingView</div>
+              <div class="text-xs text-slate-400">Phát triển indicator riêng, alert push/email</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="features" class="bg-[#040615] py-12 border-t border-gray-800">
+      <div class="max-w-6xl mx-auto px-6">
+        <h2 class="text-3xl font-bold mb-6">Tính năng nổi bật</h2>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="p-5 rounded-lg glass border border-gray-800">
+            <div class="text-lg font-semibold">🟩 Auto Trade 24/7</div>
+            <p class="text-slate-400 mt-2 text-sm">EA chạy liên tục, không cần mở máy. Hỗ trợ setup VPS ổn định.</p>
+          </div>
+
+          <div class="p-5 rounded-lg glass border border-gray-800">
+            <div class="text-lg font-semibold">🟦 Quản Lý Vốn Thông Minh</div>
+            <p class="text-slate-400 mt-2 text-sm">Lot size, SL/TP, trailing stop tích hợp sẵn. Giảm rủi ro, tối ưu lợi nhuận.</p>
+          </div>
+
+          <div class="p-5 rounded-lg glass border border-gray-800">
+            <div class="text-lg font-semibold">🟪 Indicator Realtime</div>
+            <p class="text-slate-400 mt-2 text-sm">Indicator TradingView cảnh báo ngay trên app/email/Telegram.</p>
+          </div>
+
+          <div class="p-5 rounded-lg glass border border-gray-800">
+            <div class="text-lg font-semibold">🟨 Backtest Minh Bạch</div>
+            <p class="text-slate-400 mt-2 text-sm">Kết quả kiểm chứng rõ ràng, winrate hiển thị trực quan.</p>
+          </div>
+
+          <div class="p-5 rounded-lg glass border border-gray-800">
+            <div class="text-lg font-semibold">🔧 Hỗ trợ & Cài đặt</div>
+            <p class="text-slate-400 mt-2 text-sm">Remote setup (AnyDesk/TeamViewer) + hướng dẫn cài VPS/Zalo.</p>
+          </div>
+
+          <div class="p-5 rounded-lg glass border border-gray-800">
+            <div class="text-lg font-semibold">📈 Báo cáo & Log</div>
+            <p class="text-slate-400 mt-2 text-sm">Lưu log lệnh, báo cáo backtest/backward/forward để minh bạch.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRUST & FEEDBACK (screenshot style) -->
+    <section id="trust" class="max-w-6xl mx-auto px-6 py-14">
+      <h2 class="text-3xl font-bold mb-6">Trust & Feedback</h2>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <!-- feedback card sample; swap images with actual screenshots -->
+        <div class="rounded-lg border border-gray-800 overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1556157382-97eda2d62296?q=80&w=1200&auto=format&fit=crop&s=placeholder" alt="zalo screenshot" class="w-full h-56 object-cover"/>
+          <div class="p-4">
+            <div class="font-semibold">Nguyễn A</div>
+            <div class="text-slate-400 text-sm mt-1">“EA copytrade chạy ổn định, lời đều.”</div>
+          </div>
+        </div>
+
+        <div class="rounded-lg border border-gray-800 overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1548668949-6b7d87f85df4?q=80&w=1200&auto=format&fit=crop&s=placeholder" alt="telegram screenshot" class="w-full h-56 object-cover"/>
+          <div class="p-4">
+            <div class="font-semibold">Trần B</div>
+            <div class="text-slate-400 text-sm mt-1">“Indicator TV cảnh báo chuẩn, dễ follow chart.”</div>
+          </div>
+        </div>
+
+        <div class="rounded-lg border border-gray-800 overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=1200&auto=format&fit=crop&s=placeholder" alt="customer chat" class="w-full h-56 object-cover"/>
+          <div class="p-4">
+            <div class="font-semibold">Lê C</div>
+            <div class="text-slate-400 text-sm mt-1">“Code EA custom hóa đúng chiến lược mình muốn.”</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-4 text-xs text-slate-400">
+        Gợi ý: Thay các ảnh bằng screenshot Zalo/Telegram thật của khách (ẩn thông tin nhạy cảm nếu cần) — trust tăng vèo vèo.
+      </div>
+    </section>
+
+    <!-- PRODUCTS (cards listing available items for rent) -->
+    <section id="products" class="bg-[#050617] py-12 border-t border-gray-800">
+      <div class="max-w-6xl mx-auto px-6">
+        <h2 class="text-3xl font-bold mb-6">Sản phẩm có sẵn cho thuê</h2>
+
+        <div class="grid md:grid-cols-4 gap-6">
+          <!-- Leon_CG_V2 -->
+          <div class="p-5 rounded-lg glass border border-gray-800">
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="font-semibold">🟩 Leon_CG_V2</div>
+                <div class="text-xs text-slate-400">EA chuyên các cặp tiền chính (EURUSD, GBPUSD)</div>
+              </div>
+              <div class="text-right">
+                <div class="font-bold text-lg text-white">₫1.500.000</div>
+                <div class="text-xs text-slate-400">/tháng</div>
+              </div>
+            </div>
+            <div class="mt-4 flex gap-2">
+              <button @click="quickRent('Leon_CG_V2')" class="flex-1 bg-green-500 text-black py-2 rounded-md font-semibold">Thuê ngay</button>
+              <button @click="viewDetail('Leon_CG_V2')" class="flex-1 border border-gray-700 py-2 rounded-md text-slate-300">Chi tiết</button>
+            </div>
+          </div>
+
+          <!-- Leon_XAU_CG_V1 -->
+          <div class="p-5 rounded-lg glass border border-gray-800">
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="font-semibold">🟦 Leon_XAU_CG_V1</div>
+                <div class="text-xs text-slate-400">EA chuyên vàng, quản lý vốn chắc chắn</div>
+              </div>
+              <div class="text-right">
+                <div class="font-bold text-lg text-white">₫2.200.000</div>
+                <div class="text-xs text-slate-400">/tháng</div>
+              </div>
+            </div>
+            <div class="mt-4 flex gap-2">
+              <button @click="quickRent('Leon_XAU_CG_V1')" class="flex-1 bg-blue-500 text-black py-2 rounded-md font-semibold">Thuê ngay</button>
+              <button @click="viewDetail('Leon_XAU_CG_V1')" class="flex-1 border border-gray-700 py-2 rounded-md text-slate-300">Chi tiết</button>
+            </div>
+          </div>
+
+          <!-- Indicator RSI Divergence -->
+          <div class="p-5 rounded-lg glass border border-gray-800">
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="font-semibold">🟪 Indicator RSI Divergence</div>
+                <div class="text-xs text-slate-400">Phát hiện phân kỳ RSI, cảnh báo realtime</div>
+              </div>
+              <div class="text-right">
+                <div class="font-bold text-lg text-white">₫800.000</div>
+                <div class="text-xs text-slate-400">/license</div>
+              </div>
+            </div>
+            <div class="mt-4 flex gap-2">
+              <button @click="quickRent('RSI_Divergence')" class="flex-1 bg-purple-600 text-black py-2 rounded-md font-semibold">Thuê ngay</button>
+              <button @click="viewDetail('RSI_Divergence')" class="flex-1 border border-gray-700 py-2 rounded-md text-slate-300">Chi tiết</button>
+            </div>
+          </div>
+
+          <!-- Indicator Smart FVG -->
+          <div class="p-5 rounded-lg glass border border-gray-800">
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="font-semibold">🟨 Indicator Smart FVG</div>
+                <div class="text-xs text-slate-400">Đánh dấu vùng Fair Value Gap trên TradingView</div>
+              </div>
+              <div class="text-right">
+                <div class="font-bold text-lg text-white">₫900.000</div>
+                <div class="text-xs text-slate-400">/license</div>
+              </div>
+            </div>
+            <div class="mt-4 flex gap-2">
+              <button @click="quickRent('Smart_FVG')" class="flex-1 bg-yellow-400 text-black py-2 rounded-md font-semibold">Thuê ngay</button>
+              <button @click="viewDetail('Smart_FVG')" class="flex-1 border border-gray-700 py-2 rounded-md text-slate-300">Chi tiết</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section class="max-w-6xl mx-auto px-6 py-12">
+      <h2 class="text-3xl font-bold mb-6">Quy trình</h2>
+      <div class="grid md:grid-cols-4 gap-6">
+        <div class="p-5 rounded-lg glass border border-gray-800 text-center">
+          <div class="text-2xl font-bold">🟩 Bước 1</div>
+          <div class="mt-2 text-slate-400 text-sm">Chọn dịch vụ hoặc sản phẩm có sẵn.</div>
+        </div>
+        <div class="p-5 rounded-lg glass border border-gray-800 text-center">
+          <div class="text-2xl font-bold">🟦 Bước 2</div>
+          <div class="mt-2 text-slate-400 text-sm">Đăng ký → nhận EA/Indicator hoặc setup copy.</div>
+        </div>
+        <div class="p-5 rounded-lg glass border border-gray-800 text-center">
+          <div class="text-2xl font-bold">🟪 Bước 3</div>
+          <div class="mt-2 text-slate-400 text-sm">Test thử 7 ngày miễn phí trên demo.</div>
+        </div>
+        <div class="p-5 rounded-lg glass border border-gray-800 text-center">
+          <div class="text-2xl font-bold">🟨 Bước 4</div>
+          <div class="mt-2 text-slate-400 text-sm">Chạy tài khoản thật, team hỗ trợ 24/7.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA & FORM -->
+    <section id="form" class="bg-gradient-to-b from-[#071028] to-[#040417] py-12">
+      <div class="max-w-3xl mx-auto px-6">
+        <div class="p-8 rounded-xl glass border border-gray-800">
+          <h3 class="text-2xl font-bold">Sẵn sàng để EA & Indicator giao dịch thay bạn?</h3>
+          <p class="text-slate-400 mt-2">Đăng ký ngay hôm nay – Nhận demo miễn phí 7 ngày.</p>
+
+          <form @submit.prevent="submitForm" class="mt-6 grid gap-4">
+            <input v-model="form.name" required type="text" placeholder="Tên" class="p-3 rounded-md bg-[#061226] border border-gray-700" />
+            <input v-model="form.zalo" required type="text" placeholder="Zalo / SĐT" class="p-3 rounded-md bg-[#061226] border border-gray-700" />
+            <input v-model="form.email" type="email" placeholder="Email (không bắt buộc)" class="p-3 rounded-md bg-[#061226] border border-gray-700" />
+            <select v-model="form.service" required class="p-3 rounded-md bg-[#061226] border border-gray-700">
+              <option value="">Dịch vụ quan tâm</option>
+              <option>Thuê EA MT5</option>
+              <option>CopyTrade</option>
+              <option>Code EA Custom</option>
+              <option>Thuê Indicator TV</option>
+              <option>Code Indicator TV</option>
+            </select>
+            <textarea v-model="form.note" placeholder="Ghi ngắn: broker / vốn / yêu cầu đặc biệt" class="p-3 rounded-md bg-[#061226] border border-gray-700"></textarea>
+
+            <div class="flex gap-4">
+              <button type="submit" class="flex-1 bg-gradient-to-r from-orange-400 to-orange-500 neon text-black py-3 rounded-md font-semibold">Đăng ký ngay</button>
+              <button type="button" @click="resetForm" class="flex-1 border border-gray-700 py-3 rounded-md text-slate-300">Làm lại</button>
+            </div>
+
+            <div v-if="submitted" class="mt-3 p-3 rounded-md bg-green-900 text-green-200 text-sm">
+              ✅ Đã gửi đăng ký! Team sẽ liên hệ qua Zalo/Telegram trong <strong>24h</strong> để setup demo.
+            </div>
+          </form>
+
+          <div class="mt-4 text-xs text-slate-400">
+            Bằng việc gửi thông tin, bạn đồng ý để chúng tôi liên hệ qua Zalo/Telegram. Thông tin chỉ dùng để hỗ trợ setup.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="max-w-6xl mx-auto px-6 py-6 text-slate-400 text-sm">
+      <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+        <div>Contact: Zalo/Telegram: <span class="text-white font-semibold">+84 9x xxx xxxx</span> • Email: <span class="text-white">support@leon-cg.com</span></div>
+        <div class="text-right">
+          <div class="italic">Disclaimer: Giao dịch ngoại hối và vàng có rủi ro. Kết quả quá khứ không đảm bảo lợi nhuận tương lai.</div>
+          <div class="mt-2">Copyright © 2025 Leon-CG-v2</div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Modal: Proof preview -->
+    <div v-if="openProof" class="fixed inset-0 z-40 flex items-center justify-center bg-black/60 p-6">
+      <div class="bg-[#071022] w-full max-w-4xl rounded-xl border border-gray-800 overflow-hidden">
+        <div class="flex items-center justify-between px-4 py-3 border-b border-gray-800">
+          <div class="font-semibold">Forward Test / Backtest Preview</div>
+          <button @click="openProof = false" class="text-slate-400 hover:text-white">&times;</button>
+        </div>
+
+        <div class="p-4 grid md:grid-cols-2 gap-4">
+          <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=1200&auto=format&fit=crop&s=placeholder" alt="report" class="w-full h-56 object-cover rounded-md" />
+          <div>
+            <div class="font-semibold">Forward (Demo): 2025-06 → 2025-08</div>
+            <div class="text-slate-400 text-sm mt-2">Win rate: 68% • Profit factor: 1.45 • Max drawdown: 7.2%</div>
+
+            <div class="mt-4">
+              <div class="text-xs text-slate-400">Tips:</div>
+              <ul class="text-slate-300 text-sm mt-2 space-y-2">
+                <li>• Up report .html/.pdf và screenshot có timestamp để tăng trust.</li>
+                <li>• Che info nhạy cảm (acc id) nếu bạn muốn show public.</li>
+                <li>• Nếu muốn, mình có thể help convert MT5 report → PNG/HTML đẹp để up.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-4 text-right border-t border-gray-800">
+          <button @click="openProof = false" class="px-4 py-2 rounded-md bg-slate-700 hover:bg-slate-600">Đóng</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Vue app -->
+  <script>
+    const { createApp, ref } = Vue;
+
+    createApp({
+      data() {
+        return {
+          openProof: false,
+          submitted: false,
+          form: {
+            name: '',
+            zalo: '',
+            email: '',
+            service: '',
+            note: ''
+          }
+        }
+      },
+      methods: {
+        submitForm() {
+          // client-side validation minimal
+          if (!this.form.name || !this.form.zalo || !this.form.service) {
+            alert('Vui lòng điền Tên, Zalo/SĐT và chọn Dịch vụ.');
+            return;
+          }
+
+          // simulate send: in real use, post to webhook or Google Sheets endpoint
+          console.log('Gửi form demo →', JSON.stringify(this.form));
+
+          // show success message
+          this.submitted = true;
+
+          // reset after short delay (simulate)
+          setTimeout(() => {
+            this.submitted = false;
+            this.resetForm();
+          }, 5000);
+        },
+        resetForm() {
+          this.form = { name: '', zalo: '', email: '', service: '', note: '' };
+        },
+        quickRent(product) {
+          this.form.service = product;
+          window.location.hash = '#form';
+          // give focus slight delay
+          setTimeout(() => {
+            const el = document.querySelector('input[placeholder="Tên"]');
+            if (el) el.focus();
+          }, 300);
+        },
+        viewDetail(product) {
+          alert('Chi tiết sản phẩm: ' + product + '\\nBạn có thể upload mô tả / report ở section Proof.');
+        }
+      }
+    }).mount('#app');
+  </script>
+</body>
+</html>
